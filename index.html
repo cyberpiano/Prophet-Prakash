@@ -170,7 +170,7 @@
         </div>
     </section>
 
-    <section class="py-24 px-6 bg-[#0a0a0a] reveal" id="register">
+    <section class="py-24 px-6 bg-[#0a0a0a]" id="register">
         <div class="max-w-4xl mx-auto glass-card rounded-[2rem] overflow-hidden border-2 border-[#BF953F]/30 bg-white/[0.02]">
             <div class="p-8 md:p-16">
                 <div class="text-center mb-12">
@@ -293,29 +293,30 @@
         </div>
     </div>
 
+    <script src="config.js"></script>
     <script src="https://js.paystack.co/v1/inline.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
         import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
 
-        // Firebase Configuration (Secured via .env)
-        const firebaseConfig = {
-            apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-            authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-            projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-            storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-            messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-            appId: import.meta.env.VITE_FIREBASE_APP_ID,
-            measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
-        };
+        // Firebase Configuration (Secured via config.js)
+        const firebaseConfig = window.CONFIG.FIREBASE;
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        // Initialize Firebase safely
+        let app, db;
+        try {
+            if (firebaseConfig && firebaseConfig.apiKey) {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+            }
+        } catch (e) {
+            console.error("Firebase Initialization Failed:", e);
+        }
 
-        // Brevo Configuration (Secured via .env)
-        const BREVO_API_KEY = import.meta.env.VITE_BREVO_API_KEY;
-        const SENDER_EMAIL = import.meta.env.VITE_SENDER_EMAIL;
-        const SENDER_NAME = import.meta.env.VITE_SENDER_NAME;
+        // Brevo Configuration (Secured via config.js)
+        const BREVO_API_KEY = window.CONFIG.BREVO.apiKey;
+        const SENDER_EMAIL = window.CONFIG.BREVO.senderEmail;
+        const SENDER_NAME = window.CONFIG.BREVO.senderName;
 
         // Global Country Data
         const countryData = [
@@ -347,22 +348,22 @@
         };
 
         window.onload = function() {
-            window.populateCountries();
-            window.reveal();
-            
-            // Set dynamic links from environment variables
-            const whatsappBtn = document.getElementById('whatsapp-support-btn');
-            if(whatsappBtn) whatsappBtn.href = `https://wa.me/${import.meta.env.VITE_SUPPORT_WHATSAPP}`;
-            
-            const telegramBtn = document.getElementById('telegram-link-btn');
-            if(telegramBtn) telegramBtn.href = import.meta.env.VITE_TELEGRAM_LINK;
-
-            const glassCards = document.querySelectorAll('.glass-card');
-            glassCards.forEach(el => {
-                if (!el.parentElement.classList.contains('reveal')) {
-                    el.classList.add('reveal');
+            try {
+                window.populateCountries();
+                window.reveal();
+                
+                // Set dynamic links from config.js
+                if (window.CONFIG && window.CONFIG.LINKS) {
+                    const whatsappBtn = document.getElementById('whatsapp-support-btn');
+                    if(whatsappBtn) whatsappBtn.href = `https://wa.me/${window.CONFIG.LINKS.whatsappSupport}`;
+                    
+                    const telegramBtn = document.getElementById('telegram-link-btn');
+                    if(telegramBtn) telegramBtn.href = window.CONFIG.LINKS.telegram;
                 }
-            });
+            } catch (err) {
+                console.error("Initialization Failed:", err);
+                window.reveal(); 
+            }
         };
 
         window.addEventListener("scroll", window.reveal);
@@ -393,9 +394,17 @@
                     return;
                 }
 
+                const paystackKey = window.CONFIG.PAYSTACK.publicKey;
+                if (!paystackKey) {
+                    alert("Security Error: Paystack API Key is missing in config.js.");
+                    btn.disabled = false;
+                    btn.innerHTML = originalBtnText;
+                    return;
+                }
+
                 try {
                     const handler = PaystackPop.setup({
-                        key: import.meta.env.VITE_PAYSTACK_PUBLIC_KEY,
+                        key: paystackKey,
                         email: email,
                         amount: 500000, // GHS 5000 in pesewas
                         currency: 'GHS',
@@ -452,7 +461,7 @@
                                                         </div>
 
                                                         <div style="text-align: center; margin: 40px 0;">
-                                                            <a href="${import.meta.env.VITE_TELEGRAM_LINK}" style="background: linear-gradient(135deg, #BF953F, #FCF6BA, #AA771C); color: #000000; padding: 20px 40px; text-decoration: none; border-radius: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; display: inline-block;">Access Telegram Group</a>
+                                                            <a href="${window.CONFIG.LINKS.telegram}" style="background: linear-gradient(135deg, #BF953F, #FCF6BA, #AA771C); color: #000000; padding: 20px 40px; text-decoration: none; border-radius: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; display: inline-block;">Access Telegram Group</a>
                                                         </div>
 
                                                         <p style="color: #777; font-size: 14px; margin-top: 50px; text-align: center; font-style: italic;">"Own the land, control the market, secure the future."</p>

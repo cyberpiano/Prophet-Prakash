@@ -1,8 +1,13 @@
-node_modules
-dist
+# Local Secrets (DO NOT COMMIT)
+config.js
 .env
-.env.local
-.env.*.local
-*.log
-.vscode
+.env.*
+
+# OS files
 .DS_Store
+Thumbs.db
+
+# IDE Files
+.vscode/
+.idea/
+*.log

@@ -7,7 +7,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="config.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <style>
         body { font-family: 'Outfit', sans-serif; background-color: #050505; color: #e5e5e5; }
         .gold-gradient { background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C); }
@@ -107,16 +108,8 @@
         import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
 
-        // Firebase Configuration (Secured via .env)
-        const firebaseConfig = {
-            apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-            authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-            projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-            storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-            messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-            appId: import.meta.env.VITE_FIREBASE_APP_ID,
-            measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
-        };
+        // Firebase Configuration (Secured via config.js)
+        const firebaseConfig = window.CONFIG.FIREBASE;
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
@@ -187,10 +180,10 @@
             document.getElementById('total-revenue').textContent = revenue.toLocaleString();
         }
 
-        // Brevo Configuration (Secured via .env)
-        const BREVO_API_KEY = import.meta.env.VITE_BREVO_API_KEY;
-        const SENDER_EMAIL = import.meta.env.VITE_SENDER_EMAIL;
-        const SENDER_NAME = import.meta.env.VITE_SENDER_NAME;
+        // Brevo Configuration (Secured via config.js)
+        const BREVO_API_KEY = window.CONFIG.BREVO.apiKey;
+        const SENDER_EMAIL = window.CONFIG.BREVO.senderEmail;
+        const SENDER_NAME = window.CONFIG.BREVO.senderName;
 
         window.openBulkModal = () => {
             const modal = document.getElementById('bulkModal');
