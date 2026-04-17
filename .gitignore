@@ -1,5 +1,4 @@
-# Local Secrets (DO NOT COMMIT)
-config.js
+# Local Secrets (DO NOT COMMIT OLD VITE FILES)
 .env
 .env.*
 
