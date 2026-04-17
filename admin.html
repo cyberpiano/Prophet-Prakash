@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | African Real Estate Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #050505; color: #e5e5e5; }
+        .gold-gradient { background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C); }
+        .gold-text { background: linear-gradient(135deg, #BF953F, #FCF6BA, #AA771C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-card { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(20px); border: 1px solid rgba(191, 149, 63, 0.1); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8); }
+        .status-badge { padding: 4px 12px; rounded: 999px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .luxury-btn { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .luxury-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(191, 149, 63, 0.2); }
+        
+        #admin-content { display: none; opacity: 0; transition: opacity 0.5s ease-in; }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <!-- Main Admin Content -->
+    <div id="admin-content" class="max-w-7xl mx-auto">
+        <header class="flex flex-col lg:flex-row justify-between items-center mb-12 gap-8 text-center lg:text-left">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-black mb-2 tracking-tighter">Investor <span class="gold-text">Database</span></h1>
+                <p class="text-gray-500 text-xs md:text-sm tracking-[0.2em] uppercase font-bold">Prophet Prakash Pyne | Masterclass Registrations</p>
+            </div>
+            <div class="flex flex-wrap justify-center items-center gap-3">
+                <button onclick="handleLogout()" class="w-full sm:w-auto order-last sm:order-none text-gray-500 hover:text-white px-4 py-3 text-[10px] uppercase tracking-widest font-black border border-white/5 rounded-xl hover:bg-white/5 transition-all"><i class="fas fa-power-off mr-2"></i> Logout</button>
+                <button onclick="openBulkModal()" class="flex-1 sm:flex-none gold-gradient px-8 py-4 rounded-2xl text-black font-black uppercase tracking-widest text-[10px] luxury-btn whitespace-nowrap">
+                    <i class="fas fa-paper-plane mr-2"></i> Bulk Email
+                </button>
+                <button onclick="exportData()" class="flex-1 sm:flex-none bg-white/5 border border-white/10 px-8 py-4 rounded-2xl text-white font-black uppercase tracking-widest text-[10px] luxury-btn whitespace-nowrap">
+                    <i class="fas fa-file-excel mr-2 text-green-500"></i> Export Excel
+                </button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="glass-card p-6 rounded-3xl">
+                <p class="text-gray-500 text-xs uppercase tracking-widest mb-2 font-bold">Total Registrations</p>
+                <p class="text-4xl font-black gold-text" id="total-count">0</p>
+            </div>
+            <div class="glass-card p-6 rounded-3xl">
+                <p class="text-gray-500 text-xs uppercase tracking-widest mb-2 font-bold">Total Revenue (GHS)</p>
+                <p class="text-4xl font-black gold-text" id="total-revenue">0</p>
+            </div>
+            <div class="glass-card p-6 rounded-3xl">
+                <p class="text-gray-500 text-xs uppercase tracking-widest mb-2 font-bold">Conversion Rate</p>
+                <p class="text-4xl font-black gold-text">100%</p>
+            </div>
+        </div>
+
+        <div class="glass-card rounded-[2rem] overflow-hidden">
+            <div class="overflow-x-auto scrollbar-hide">
+                <table class="w-full text-left min-w-[800px]">
+                    <thead>
+                        <tr class="bg-white/5 border-b border-white/5">
+                            <th class="p-6 text-xs uppercase tracking-widest text-gray-500 font-black">Date</th>
+                            <th class="p-6 text-xs uppercase tracking-widest text-gray-500 font-black">Investor</th>
+                            <th class="p-6 text-xs uppercase tracking-widest text-gray-500 font-black">Contact</th>
+                            <th class="p-6 text-xs uppercase tracking-widest text-gray-500 font-black">Status</th>
+                            <th class="p-6 text-xs uppercase tracking-widest text-gray-500 font-black">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-table-body" class="divide-y divide-white/5">
+                        <!-- Data will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Email Modal -->
+    <div id="bulkModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity">
+        <div class="glass-card p-10 rounded-[2.5rem] w-full max-w-xl mx-4 border-[#BF953F]/30">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-black">Send <span class="gold-text">Bulk Broadcast</span></h2>
+                <button onclick="closeBulkModal()" class="text-gray-500 hover:text-white"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="bulk-email-form" class="space-y-6">
+                <div class="space-y-2">
+                    <label class="text-xs uppercase tracking-widest font-bold text-gray-500">Target Audience</label>
+                    <p class="text-sm gold-text font-bold">All Registered Successful Investors</p>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs uppercase tracking-widest font-bold text-gray-500">Subject</label>
+                    <input type="text" id="bulk-subject" placeholder="Important Update for the Masterclass" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-white outline-none focus:border-[#BF953F]/50">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs uppercase tracking-widest font-bold text-gray-500">Message Body</label>
+                    <textarea id="bulk-message" rows="6" placeholder="Write your message here..." class="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-white outline-none focus:border-[#BF953F]/50"></textarea>
+                </div>
+                <button type="submit" class="w-full gold-gradient p-5 rounded-2xl text-black font-black uppercase tracking-widest transition-transform hover:scale-[1.02]">
+                    Push Broadcast to All
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTotu7m3RfNwNtLpPHrbPJaabR7ObzG0c",
+            authDomain: "prophet-prakash.firebaseapp.com",
+            projectId: "prophet-prakash",
+            storageBucket: "prophet-prakash.firebasestorage.app",
+            messagingSenderId: "468533511971",
+            appId: "1:468533511971:web:64ab184f1528af8641ee96",
+            measurementId: "G-CXPBK1GEV4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Security gate logic
+        const adminContent = document.getElementById('admin-content');
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // User is authenticated
+                adminContent.style.display = 'block';
+                setTimeout(() => adminContent.style.opacity = '1', 50);
+                startListening();
+            } else {
+                // Not authenticated, redirect to login
+                window.location.href = "login.html";
+            }
+        });
+
+        window.handleLogout = async () => {
+            await signOut(auth);
+            window.location.href = "login.html";
+        };
+
+        // Data State
+        let allUsers = [];
+
+        function startListening() {
+            const q = query(collection(db, "registrations"), orderBy("timestamp", "desc"));
+            onSnapshot(q, (snapshot) => {
+                allUsers = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderTable(allUsers);
+                updateStats(allUsers);
+            });
+        }
+
+        function renderTable(users) {
+            const tableBody = document.getElementById('user-table-body');
+            tableBody.innerHTML = users.map(user => `
+                <tr class="hover:bg-white/[0.02] transition-colors">
+                    <td class="p-6 text-sm text-gray-400">${user.timestamp?.toDate().toLocaleDateString() || 'Pending'}</td>
+                    <td class="p-6">
+                        <p class="font-bold text-white">${user.name}</p>
+                        <p class="text-xs text-gray-500">${user.email}</p>
+                    </td>
+                    <td class="p-6 text-sm text-gray-400">+${user.phone}</td>
+                    <td class="p-6">
+                        <span class="status-badge bg-green-500/10 text-green-400 border border-green-500/20 px-3 py-1 rounded-full">Paid</span>
+                    </td>
+                    <td class="p-6">
+                        <div class="flex gap-3">
+                            <a href="https://wa.me/${user.phone}" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-green-500/10 text-green-400 hover:bg-green-500 hover:text-white transition-all">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <button onclick="window.location.href='mailto:${user.email}'" class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-500/10 text-blue-400 hover:bg-blue-500 hover:text-white transition-all">
+                                <i class="fas fa-envelope"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateStats(users) {
+            document.getElementById('total-count').textContent = users.length;
+            const revenue = users.reduce((acc, curr) => acc + (curr.amount || 0), 0);
+            document.getElementById('total-revenue').textContent = revenue.toLocaleString();
+        }
+
+        // Brevo Configuration (Free: 300 emails/day)
+        const BREVO_API_KEY = "YOUR_BREVO_API_KEY_HERE";
+        const SENDER_EMAIL = "emmanuelfiati32@gmail.com";
+        const SENDER_NAME = "Prophet Prakash Pyne";
+
+        window.openBulkModal = () => {
+            const modal = document.getElementById('bulkModal');
+            modal.classList.replace('opacity-0', 'opacity-100');
+            modal.classList.replace('pointer-events-none', 'pointer-events-auto');
+        };
+
+        window.closeBulkModal = () => {
+            const modal = document.getElementById('bulkModal');
+            modal.classList.replace('opacity-100', 'opacity-0');
+            modal.classList.replace('pointer-events-auto', 'pointer-events-none');
+        };
+
+        document.getElementById('bulk-email-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const subject = document.getElementById('bulk-subject').value;
+            const message = document.getElementById('bulk-message').value;
+            const btn = e.target.querySelector('button');
+
+            if (allUsers.length === 0) return alert("No users found.");
+            
+            btn.disabled = true;
+            btn.textContent = "Pushing Broadcast...";
+
+            const sendPromises = allUsers.map(user => {
+                return fetch('https://api.brevo.com/v3/smtp/email', {
+                    method: 'POST',
+                    headers: {
+                        'accept': 'application/json',
+                        'content-type': 'application/json',
+                        'api-key': BREVO_API_KEY
+                    },
+                    body: JSON.stringify({
+                        sender: { name: SENDER_NAME, email: SENDER_EMAIL },
+                        to: [{ email: user.email, name: user.name }],
+                        subject: subject,
+                        htmlContent: `
+                            <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                                <p>Hi ${user.name},</p>
+                                <p>${message.replace(/\n/g, '<br>')}</p>
+                                <br>
+                                <hr style="border: none; border-top: 1px solid #eee;">
+                                <p style="font-size: 12px; color: #777;">Sent via Prophet Prakash Pyne Admin Portal</p>
+                            </div>
+                        `
+                    })
+                });
+            });
+
+            try {
+                await Promise.all(sendPromises);
+                alert(`Broadcast successfully pushed to ${allUsers.length} investors!`);
+                closeBulkModal();
+            } catch (err) {
+                alert("Broadcast partial failure: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Push Broadcast to All";
+            }
+        };
+        
+        // Professional Excel Export (SheetJS)
+        window.exportData = () => {
+            if (allUsers.length === 0) return alert("No data to export.");
+            
+            const data = allUsers.map(u => ({
+                'Date': u.timestamp?.toDate().toLocaleDateString(),
+                'Investor Name': u.name,
+                'Email Address': u.email,
+                'WhatsApp Number': '+' + u.phone,
+                'Amount Paid (GHS)': u.amount,
+                'Transaction Ref': u.reference
+            }));
+
+            const worksheet = XLSX.utils.json_to_sheet(data);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Registrations");
+
+            /* Fix column widths */
+            const wscols = [
+                {wch: 15}, {wch: 25}, {wch: 30}, {wch: 20}, {wch: 15}, {wch: 20}
+            ];
+            worksheet['!cols'] = wscols;
+
+            XLSX.writeFile(workbook, "Masterclass_Investors_Circle.xlsx");
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The African Real Estate Wealth Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #0a0a0a; color: #e5e5e5; scroll-behavior: smooth; }
+        h1, h2, h3 { font-family: 'Outfit', sans-serif; font-weight: 800; }
+        .gold-gradient { background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C); }
+        .gold-text { background: linear-gradient(135deg, #BF953F, #FCF6BA, #AA771C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(191, 149, 63, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .glass-card:hover { border-color: rgba(191, 149, 63, 0.5); transform: translateY(-5px); box-shadow: 0 15px 45px rgba(191, 149, 63, 0.1); }
+        .hero-overlay { background: linear-gradient(to bottom, rgba(10,10,10,0.6), rgba(10,10,10,1)); }
+        
+        .luxury-input { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease; }
+        .luxury-input:focus { border-color: #BF953F; background: rgba(255,255,255,0.1); outline: none; box-shadow: 0 0 15px rgba(191, 149, 63, 0.2); }
+        
+        .shimmer { position: relative; overflow: hidden; }
+        .shimmer::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(to bottom right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%); transform: rotate(45deg); animation: shimmer 3s infinite; }
+        @keyframes shimmer { 0% { transform: translateX(-100%) rotate(45deg); } 100% { transform: translateX(100%) rotate(45deg); } }
+        
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .luxury-btn { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .luxury-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(191, 149, 63, 0.2); }
+        
+        /* Modal Styles */
+        .modal-overlay { background: rgba(0,0,0,0.9); backdrop-filter: blur(10px); z-index: 1000; display: none; opacity: 0; transition: opacity 0.4s ease; }
+        .success-modal { transform: scale(0.85); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .success-modal.active { transform: scale(1); }
+    </style>
+    <style>#country-code option { background-color: #1a1a1a !important; color: white !important; }</style>
+</head>
+<body>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&q=80&w=2000" alt="Luxury Real Estate" class="w-full h-full object-cover object-center scale-110">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <span class="uppercase tracking-widest text-sm mb-4 block gold-text font-semibold">The Wealth-Building Blueprint for Africa</span>
+            <h1 class="text-5xl md:text-7xl mb-6 leading-tight">The Strategic Knowledge You Need to <span class="gold-text">Scale and Dominate</span> Real Estate Markets</h1>
+            <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-3xl mx-auto">A deep dive into how to strategically scale your real estate investments, increase cashflow, penetrate the African market, and build a high-performing property portfolio.</p>
+            <a href="#register" class="gold-gradient px-10 py-4 text-black font-bold uppercase tracking-wider rounded-full hover:scale-105 transition-transform inline-block">Reserve Your Spot Now</a>
+        </div>
+    </section>
+
+    <section class="py-12 border-y border-gray-800 bg-[#0d0d0d]">
+        <div class="max-w-6xl mx-auto px-6 flex flex-wrap justify-center items-center gap-12 opacity-60 grayscale hover:grayscale-0 transition-all">
+            <p class="w-full text-center mb-4 uppercase text-xs tracking-widest">Trusted by aspiring investors from</p>
+            <span class="text-2xl font-bold">ACCRA</span>
+            <span class="text-2xl font-bold">LAGOS</span>
+            <span class="text-2xl font-bold">NAIROBI</span>
+            <span class="text-2xl font-bold">JOHANNESBURG</span>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-[#0a0a0a]">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl text-center mb-16">The Mastery <span class="gold-text">Curriculum</span></h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-10 rounded-2xl hover:bg-white/5 transition-all border-l-2 border-[#BF953F]">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center text-black font-bold flex-shrink-0">01</div>
+                        <h3 class="text-2xl font-bold">Strategic Sales vs. Rental Income Optimization</h3>
+                    </div>
+                    <p class="text-gray-400 mb-6">A comprehensive exploration of when to prioritize property sales versus rental investments, based on market conditions, capital position, and income objectives.</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-2"><span class="gold-text">▹</span> The decision-making framework behind choosing sales or rental models</li>
+                        <li class="flex items-start gap-2"><span class="gold-text">▹</span> How to align each strategy with cashflow vs. capital appreciation goals</li>
+                        <li class="flex items-start gap-2"><span class="gold-text">▹</span> Structuring deals to maximize returns in both short-term and long-term scenarios</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-10 rounded-2xl hover:bg-white/5 transition-all border-l-2 border-[#BF953F]">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center text-black font-bold flex-shrink-0">02</div>
+                        <h3 class="text-2xl font-bold">Investment Ideation & Capital Structuring</h3>
+                    </div>
+                    <p class="text-gray-400 mb-6">A focused module on transforming real estate concepts into viable, investment-ready opportunities.</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-2"><span class="gold-text">▹</span> Identifying and refining high-potential real estate ideas</li>
+                        <li class="flex items-start gap-2"><span class="gold-text">▹</span> Structuring deals to meet investor expectations</li>
+                        <li class="flex items-start gap-2"><span class="gold-text">▹</span> Understanding funding pathways and capital sources within the market</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-10 rounded-2xl hover:bg-white/5 transition-all border-l-2 border-[#BF953F]">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center text-black font-bold flex-shrink-0">03</div>
+                        <h3 class="text-2xl font-bold">Investor Communication & Deal Presentation</h3>
+                    </div>
+                    <p class="text-gray-400 mb-6">A practical breakdown of how to present real estate opportunities to investors with clarity, confidence, and credibility.</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-2"><span class="gold-text">▹</span> How to craft compelling investment proposals and pitch decks</li>
+                        <li class="flex items-start gap-2"><span class="gold-text">▹</span> Communicating value, risk, and return effectively</li>
+                        <li class="flex items-start gap-2"><span class="gold-text">▹</span> Positioning your projects to attract serious funding partners</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-10 rounded-2xl hover:bg-white/5 transition-all border-l-2 border-[#BF953F]">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center text-black font-bold flex-shrink-0">04</div>
+                        <h3 class="text-2xl font-bold">African Real Estate Market Intelligence & Entry Strategy</h3>
+                    </div>
+                    <p class="text-gray-400 mb-6">An in-depth analysis of the African real estate landscape, with a focus on strategic market entry and expansion.</p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start gap-2"><span class="gold-text">▹</span> Understanding regional market trends and growth indicators</li>
+                        <li class="flex items-start gap-2"><span class="gold-text">▹</span> Identifying high-opportunity locations and sectors</li>
+                        <li class="flex items-start gap-2"><span class="gold-text">▹</span> Proven approaches to penetrating and scaling within African markets</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="py-12 md:py-24 px-6 bg-[#0d0d0d] reveal">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card rounded-[2rem] overflow-hidden flex flex-col md:flex-row items-center border border-white/5">
+                <div class="md:w-1/2 h-[350px] md:h-[600px] w-full relative">
+                    <img src="prakash.jpg" alt="Prophet Prakash Pyne" class="w-full h-full object-cover object-top ring-1 ring-white/10">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-transparent to-transparent opacity-40"></div>
+                </div>
+                <div class="md:w-1/2 p-12">
+                    <span class="gold-text uppercase tracking-widest text-sm font-bold mb-4 block">Meet Your Mentor & Facilitator</span>
+                    <h2 class="text-4xl md:text-5xl mb-2">Prophet <span class="gold-text">Prakash Pyne</span></h2>
+                    <p class="text-gray-400 mb-8 italic">Real Estate Strategist | Investment Mentor | Market Expansion Specialist</p>
+                    
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                        Prophet Prakash Pyne is a real estate strategist known for his ability to transform investment ideas into scalable, income-generating property portfolios.
+                    </p>
+
+                    <div class="space-y-4">
+                        <p class="font-semibold text-white flex items-center gap-2">
+                            <i class="fas fa-bullseye gold-text"></i>
+                            With a strong focus on strategy, structure, and execution
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-4 group">
+                                <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#BF953F] transition-colors">
+                                    <i class="fas fa-chart-line gold-text text-sm"></i>
+                                </div>
+                                <span class="text-gray-300 text-lg">Scale beyond single-property ownership</span>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#BF953F] transition-colors">
+                                    <i class="fas fa-handshake gold-text text-sm"></i>
+                                </div>
+                                <span class="text-gray-300 text-lg">Structure profitable real estate deals</span>
+                            </li>
+                            <li class="flex items-center gap-4 group">
+                                <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#BF953F] transition-colors">
+                                    <i class="fas fa-globe-africa gold-text text-sm"></i>
+                                </div>
+                                <span class="text-gray-300 text-lg">Navigate complex and emerging markets</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-[#0a0a0a] reveal" id="register">
+        <div class="max-w-4xl mx-auto glass-card rounded-[2rem] overflow-hidden border-2 border-[#BF953F]/30 bg-white/[0.02]">
+            <div class="p-8 md:p-16">
+                <div class="text-center mb-12">
+                    <span class="gold-text uppercase tracking-[0.3em] text-xs font-black mb-4 block">Limited Admission</span>
+                    <h2 class="text-4xl md:text-5xl mb-4 font-black">Your <span class="gold-text">Wealth Stack</span></h2>
+                    <div class="h-1 w-20 gold-gradient mx-auto rounded-full"></div>
+                </div>
+
+                <ul class="space-y-6 mb-16 italic">
+                    <li class="flex justify-between items-center bg-white/5 p-5 rounded-xl border border-white/10">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-video gold-text"></i>
+                            <span class="text-lg">Live Masterclass Access</span>
+                        </div>
+                        <span class="gold-text font-black text-xl text-right">GHS 2,500</span>
+                    </li>
+                    <li class="flex justify-between items-center bg-white/5 p-5 rounded-xl border border-white/10">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-file-alt gold-text"></i>
+                            <span class="text-lg">Real Estate Deal Scripts</span>
+                        </div>
+                        <span class="gold-text font-black text-xl text-right">GHS 1,200</span>
+                    </li>
+                    <li class="flex justify-between items-center bg-white/5 p-5 rounded-xl border border-white/10">
+                        <div class="flex items-center gap-4">
+                            <i class="fab fa-whatsapp gold-text"></i>
+                            <span class="text-lg">WhatsApp Closing Templates</span>
+                        </div>
+                        <span class="gold-text font-black text-xl text-right">GHS 800</span>
+                    </li>
+                    <li class="flex justify-between items-center bg-green-500/10 p-5 rounded-xl border border-green-500/20 text-green-400 font-bold">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-gift"></i>
+                            <span class="text-lg uppercase tracking-wider">Bonus: 7-Day First Deal Roadmap</span>
+                        </div>
+                        <span>FREE</span>
+                    </li>
+                </ul>
+
+                <div class="glass-card p-10 rounded-3xl bg-black/40 border-white/5 backdrop-blur-3xl shadow-2xl relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 gold-gradient opacity-10 blur-3xl rounded-full"></div>
+                    
+                    <div class="text-center mb-8">
+                        <p class="text-gray-500 line-through text-lg mb-1 tracking-widest uppercase">Total Value: GHS 15,500</p>
+                        <div class="flex items-center justify-center gap-4 mb-4">
+                            <span class="text-5xl md:text-7xl font-black gold-text">GHS 5,000</span>
+                        </div>
+                        <div class="inline-flex items-center gap-2 bg-red-500/10 px-4 py-2 rounded-full mb-8">
+                             <span class="w-2 h-2 bg-red-500 rounded-full animate-ping"></span>
+                             <p class="text-xs text-red-500 font-black uppercase tracking-widest">Urgently Limited: Only 12 Seats Remaining</p>
+                        </div>
+                    </div>
+
+                    <form id="payment-form" class="space-y-6 max-w-md mx-auto relative z-10">
+                        <div class="relative group">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-[#BF953F] transition-colors"><i class="fas fa-user"></i></span>
+                            <input type="text" placeholder="Full Name" required class="w-full pl-12 p-5 luxury-input rounded-2xl text-white placeholder-gray-600">
+                        </div>
+                        <div class="relative group">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-[#BF953F] transition-colors"><i class="fas fa-envelope"></i></span>
+                            <input type="email" id="email" placeholder="Email Address" required class="w-full pl-12 p-5 luxury-input rounded-2xl text-white placeholder-gray-600">
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="relative group w-full sm:w-52 flex-shrink-0">
+                                <select id="country-code" class="w-full p-5 luxury-input rounded-2xl text-white appearance-none cursor-pointer focus:border-[#BF953F] outline-none text-sm">
+                                    <option value="233" selected>Ghana (+233)</option>
+                                    <option value="234">Nigeria (+234)</option>
+                                    <!-- Rest of the world populated via JS -->
+                                </select>
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none text-xs"><i class="fas fa-chevron-down"></i></span>
+                            </div>
+                            <div class="relative group flex-grow">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-[#BF953F] transition-colors"><i class="fab fa-whatsapp"></i></span>
+                                <input type="tel" id="phone" placeholder="WhatsApp Number" required class="w-full pl-12 p-5 luxury-input rounded-2xl text-white placeholder-gray-600">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full gold-gradient p-6 text-black font-black uppercase tracking-[0.2em] rounded-2xl shadow-[0_10px_30px_rgba(191,149,63,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all shimmer text-lg">
+                            Secure My Seat Today
+                        </button>
+                    </form>
+                    
+                    <div class="mt-8 flex items-center justify-center gap-6 opacity-30 grayscale hover:grayscale-0 transition-all cursor-default">
+                        <i class="fab fa-cc-visa text-3xl"></i>
+                        <i class="fab fa-cc-mastercard text-3xl"></i>
+                        <span class="text-[10px] uppercase tracking-widest font-black">Secured via Paystack</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center text-gray-600 text-sm border-t border-white/5">
+        <p>&copy; 2026 African Real Estate Investors Circle. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 modal-overlay p-6">
+        <div class="glass-card success-modal p-10 md:p-16 rounded-[3rem] w-full max-w-xl border-[#BF953F]/30 text-center relative overflow-hidden">
+            <div class="absolute -top-20 -left-20 w-40 h-40 gold-gradient opacity-10 blur-3xl rounded-full"></div>
+            
+            <div class="w-24 h-24 gold-gradient rounded-full flex items-center justify-center text-black text-4xl mx-auto mb-8 shadow-[0_0_50px_rgba(191,149,63,0.3)]">
+                <i class="fas fa-check"></i>
+            </div>
+            
+            <h2 class="text-4xl font-black mb-4 tracking-tighter uppercase">Investor <span class="gold-text">Confirmed</span></h2>
+            <p class="text-gray-400 text-sm mb-10 leading-relaxed max-w-sm mx-auto uppercase tracking-widest font-bold">Your strategic journey into African Real Estate dominance starts now.</p>
+            
+            <div class="space-y-4 mb-10">
+                <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em] font-black">Support & Next Steps</p>
+                <div class="glass-card p-6 border-white/5 bg-white/[0.02] rounded-2xl mb-6">
+                    <p class="text-gray-400 text-xs mb-4">A confirmation email with your private portal access has been sent to your inbox. Please check your spam folder if you don't see it.</p>
+                    <p class="text-gray-300 text-sm font-bold">In case you don't reach the email to join, contact us directly:</p>
+                </div>
+                <a href="https://wa.me/233543290219" target="_blank" class="flex items-center justify-center gap-4 gold-gradient p-5 rounded-2xl text-black font-black uppercase tracking-[0.2em] shadow-2xl hover:scale-[1.05] transition-transform">
+                    <i class="fab fa-whatsapp text-2xl"></i> Chat on WhatsApp
+                </a>
+            </div>
+            
+            <p class="text-[10px] text-gray-500 uppercase tracking-widest">A confirmation email is on its way to your inbox.</p>
+        </div>
+    </div>
+
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTotu7m3RfNwNtLpPHrbPJaabR7ObzG0c",
+            authDomain: "prophet-prakash.firebaseapp.com",
+            projectId: "prophet-prakash",
+            storageBucket: "prophet-prakash.firebasestorage.app",
+            messagingSenderId: "468533511971",
+            appId: "1:468533511971:web:64ab184f1528af8641ee96",
+            measurementId: "G-CXPBK1GEV4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Brevo Configuration (Free: 300 emails/day)
+        const BREVO_API_KEY = "YOUR_BREVO_API_KEY_HERE";
+        const SENDER_EMAIL = "emmanuelfiati32@gmail.com";
+        const SENDER_NAME = "Prophet Prakash Pyne";
+
+        // Global Country Data
+        const countryData = [
+            {name: "Afghanistan", code: "93"}, {name: "Albania", code: "355"}, {name: "Algeria", code: "213"}, {name: "Andorra", code: "376"}, {name: "Angola", code: "244"}, {name: "Anguilla", code: "1264"}, {name: "Antigua & Barbuda", code: "1268"}, {name: "Argentina", code: "54"}, {name: "Armenia", code: "374"}, {name: "Aruba", code: "297"}, {name: "Australia", code: "61"}, {name: "Austria", code: "43"}, {name: "Azerbaijan", code: "994"}, {name: "Bahamas", code: "1242"}, {name: "Bahrain", code: "973"}, {name: "Bangladesh", code: "880"}, {name: "Barbados", code: "1246"}, {name: "Belarus", code: "375"}, {name: "Belgium", code: "32"}, {name: "Belize", code: "501"}, {name: "Benin", code: "229"}, {name: "Bermuda", code: "1441"}, {name: "Bhutan", code: "975"}, {name: "Bolivia", code: "591"}, {name: "Bosnia & Herzegovina", code: "387"}, {name: "Botswana", code: "267"}, {name: "Brazil", code: "55"}, {name: "British Virgin Islands", code: "1284"}, {name: "Brunei", code: "673"}, {name: "Bulgaria", code: "359"}, {name: "Burkina Faso", code: "226"}, {name: "Burundi", code: "257"}, {name: "Cambodia", code: "855"}, {name: "Cameroon", code: "237"}, {name: "Canada", code: "1"}, {name: "Cape Verde", code: "238"}, {name: "Cayman Islands", code: "1345"}, {name: "Central African Republic", code: "236"}, {name: "Chad", code: "235"}, {name: "Chile", code: "56"}, {name: "China", code: "86"}, {name: "Colombia", code: "57"}, {name: "Comoros", code: "269"}, {name: "Congo - Brazzaville", code: "242"}, {name: "Congo - Kinshasa", code: "243"}, {name: "Cook Islands", code: "682"}, {name: "Costa Rica", code: "506"}, {name: "Croatia", code: "385"}, {name: "Cuba", code: "53"}, {name: "Cyprus", code: "357"}, {name: "Czech Republic", code: "420"}, {name: "Denmark", code: "45"}, {name: "Djibouti", code: "253"}, {name: "Dominica", code: "1767"}, {name: "Dominican Republic", code: "1809"}, {name: "Ecuador", code: "593"}, {name: "Egypt", code: "20"}, {name: "El Salvador", code: "503"}, {name: "Equatorial Guinea", code: "240"}, {name: "Eritrea", code: "291"}, {name: "Estonia", code: "372"}, {name: "Ethiopia", code: "251"}, {name: "Falkland Islands", code: "500"}, {name: "Faroe Islands", code: "298"}, {name: "Fiji", code: "679"}, {name: "Finland", code: "358"}, {name: "France", code: "33"}, {name: "French Guiana", code: "594"}, {name: "French Polynesia", code: "689"}, {name: "Gabon", code: "241"}, {name: "Gambia", code: "220"}, {name: "Georgia", code: "995"}, {name: "Germany", code: "49"}, {name: "Gibraltar", code: "350"}, {name: "Greece", code: "30"}, {name: "Greenland", code: "299"}, {name: "Grenada", code: "1473"}, {name: "Guadeloupe", code: "590"}, {name: "Guam", code: "1671"}, {name: "Guatemala", code: "502"}, {name: "Guinea", code: "224"}, {name: "Guinea-Bissau", code: "245"}, {name: "Guyana", code: "592"}, {name: "Haiti", code: "509"}, {name: "Honduras", code: "504"}, {name: "Hong Kong", code: "852"}, {name: "Hungary", code: "36"}, {name: "Iceland", code: "354"}, {name: "India", code: "91"}, {name: "Indonesia", code: "62"}, {name: "Iran", code: "98"}, {name: "Iraq", code: "964"}, {name: "Ireland", code: "353"}, {name: "Israel", code: "972"}, {name: "Italy", code: "39"}, {name: "Ivory Coast", code: "225"}, {name: "Jamaica", code: "1876"}, {name: "Japan", code: "81"}, {name: "Jordan", code: "962"}, {name: "Kazakhstan", code: "7"}, {name: "Kenya", code: "254"}, {name: "Kiribati", code: "686"}, {name: "Kuwait", code: "965"}, {name: "Kyrgyzstan", code: "996"}, {name: "Laos", code: "856"}, {name: "Latvia", code: "371"}, {name: "Lebanon", code: "961"}, {name: "Lesotho", code: "266"}, {name: "Liberia", code: "231"}, {name: "Libya", code: "218"}, {name: "Liechtenstein", code: "423"}, {name: "Lithuania", code: "370"}, {name: "Luxembourg", code: "352"}, {name: "Macau", code: "853"}, {name: "Macedonia", code: "389"}, {name: "Madagascar", code: "261"}, {name: "Malawi", code: "265"}, {name: "Malaysia", code: "60"}, {name: "Maldives", code: "960"}, {name: "Mali", code: "223"}, {name: "Malta", code: "356"}, {name: "Marshall Islands", code: "692"}, {name: "Martinique", code: "596"}, {name: "Mauritania", code: "222"}, {name: "Mauritius", code: "230"}, {name: "Mayotte", code: "262"}, {name: "Mexico", code: "52"}, {name: "Micronesia", code: "691"}, {name: "Moldova", code: "373"}, {name: "Monaco", code: "377"}, {name: "Mongolia", code: "976"}, {name: "Montserrat", code: "1664"}, {name: "Morocco", code: "212"}, {name: "Mozambique", code: "258"}, {name: "Myanmar", code: "95"}, {name: "Namibia", code: "264"}, {name: "Nauru", code: "674"}, {name: "Nepal", code: "977"}, {name: "Netherlands", code: "31"}, {name: "New Caledonia", code: "687"}, {name: "New Zealand", code: "64"}, {name: "Nicaragua", code: "505"}, {name: "Niger", code: "227"}, {name: "Niue", code: "683"}, {name: "Norfolk Island", code: "672"}, {name: "North Korea", code: "850"}, {name: "Northern Mariana Islands", code: "1670"}, {name: "Norway", code: "47"}, {name: "Oman", code: "968"}, {name: "Pakistan", code: "92"}, {name: "Palau", code: "680"}, {name: "Panama", code: "507"}, {name: "Papua New Guinea", code: "675"}, {name: "Paraguay", code: "595"}, {name: "Peru", code: "51"}, {name: "Philippines", code: "63"}, {name: "Poland", code: "48"}, {name: "Portugal", code: "351"}, {name: "Puerto Rico", code: "1787"}, {name: "Qatar", code: "974"}, {name: "Reunion", code: "262"}, {name: "Romania", code: "40"}, {name: "Russia", code: "7"}, {name: "Rwanda", code: "250"}, {name: "Saint Helena", code: "290"}, {name: "Saint Kitts & Nevis", code: "1869"}, {name: "Saint Lucia", code: "1758"}, {name: "Saint Pierre & Miquelon", code: "508"}, {name: "Saint Vincent & Grenadines", code: "1784"}, {name: "Samoa", code: "685"}, {name: "San Marino", code: "378"}, {name: "Sao Tome & Principe", code: "239"}, {name: "Saudi Arabia", code: "966"}, {name: "Senegal", code: "221"}, {name: "Serbia", code: "381"}, {name: "Seychelles", code: "248"}, {name: "Sierra Leone", code: "232"}, {name: "Singapore", code: "65"}, {name: "Slovakia", code: "421"}, {name: "Slovenia", code: "386"}, {name: "Solomon Islands", code: "677"}, {name: "Somalia", code: "252"}, {name: "South Africa", code: "27"}, {name: "South Korea", code: "82"}, {name: "Spain", code: "34"}, {name: "Sri Lanka", code: "94"}, {name: "Sudan", code: "249"}, {name: "Suriname", code: "597"}, {name: "Swaziland", code: "268"}, {name: "Sweden", code: "46"}, {name: "Switzerland", code: "41"}, {name: "Syria", code: "963"}, {name: "Taiwan", code: "886"}, {name: "Tajikistan", code: "992"}, {name: "Tanzania", code: "255"}, {name: "Thailand", code: "66"}, {name: "Togo", code: "228"}, {name: "Tokelau", code: "690"}, {name: "Tonga", code: "676"}, {name: "Trinidad & Tobago", code: "1868"}, {name: "Tunisia", code: "216"}, {name: "Turkey", code: "90"}, {name: "Turkmenistan", code: "993"}, {name: "Turks & Caicos Islands", code: "1649"}, {name: "Tuvalu", code: "688"}, {name: "Uganda", code: "256"}, {name: "Ukraine", code: "380"}, {name: "United Arab Emirates", code: "971"}, {name: "United Kingdom", code: "44"}, {name: "United States", code: "1"}, {name: "Uruguay", code: "598"}, {name: "Uzbekistan", code: "998"}, {name: "Vanuatu", code: "678"}, {name: "Venezuela", code: "58"}, {name: "Vietnam", code: "84"}, {name: "Wallis & Futuna", code: "681"}, {name: "Yemen", code: "967"}, {name: "Zambia", code: "260"}, {name: "Zimbabwe", code: "263"}
+        ];
+
+        window.populateCountries = function() {
+            const select = document.getElementById('country-code');
+            const priorityNames = ["Ghana", "Nigeria"];
+            const others = countryData.filter(c => !priorityNames.includes(c.name));
+            others.sort((a,b) => a.name.localeCompare(b.name)).forEach(country => {
+                const opt = document.createElement('option');
+                opt.value = country.code;
+                opt.textContent = `${country.name} (+${country.code})`;
+                select.appendChild(opt);
+            });
+        }
+
+        window.reveal = () => {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add("active");
+                }
+            });
+        };
+
+        window.onload = function() {
+            window.populateCountries();
+            window.reveal();
+            
+            const glassCards = document.querySelectorAll('.glass-card');
+            glassCards.forEach(el => {
+                if (!el.parentElement.classList.contains('reveal')) {
+                    el.classList.add('reveal');
+                }
+            });
+        };
+
+        window.addEventListener("scroll", window.reveal);
+
+        const paymentForm = document.getElementById('payment-form');
+        if (paymentForm) {
+            paymentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const btn = paymentForm.querySelector('button[type="submit"]');
+                const originalBtnText = btn.innerHTML;
+                
+                const nameInput = paymentForm.querySelector('input[placeholder="Full Name"]');
+                const name = nameInput ? nameInput.value : '';
+                const email = document.getElementById('email').value;
+                const code = document.getElementById('country-code').value;
+                let phone = document.getElementById('phone').value;
+                if(phone.startsWith('0')) phone = phone.substring(1);
+                const fullNumber = code + phone;
+
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Initializing Secure Payment...';
+
+                if (typeof PaystackPop === 'undefined') {
+                    alert("Paystack library not loaded. Please check your internet connection and refresh.");
+                    btn.disabled = false;
+                    btn.innerHTML = originalBtnText;
+                    return;
+                }
+
+                try {
+                    const handler = PaystackPop.setup({
+                        key: 'pk_test_422b9884fd772fa1d0dbcb8f4afc84365be8fb5d',
+                        email: email,
+                        amount: 500000, // GHS 5000 in pesewas
+                        currency: 'GHS',
+                        metadata: {
+                            custom_fields: [
+                                { display_name: "Full Name", variable_name: "full_name", value: name },
+                                { display_name: "WhatsApp", variable_name: "whatsapp", value: fullNumber }
+                            ]
+                        },
+                        callback: function(result) {
+                            btn.innerHTML = '<i class="fas fa-check mr-2"></i> Payment Verified...';
+                            
+                            // Handle database and email logic (async)
+                            const handlePostPayment = async () => {
+                                // 1. Attempt Database Registration (Required)
+                                try {
+                                    await addDoc(collection(db, "registrations"), {
+                                        name: name,
+                                        email: email,
+                                        phone: fullNumber,
+                                        reference: result.reference,
+                                        amount: 5000,
+                                        status: "success",
+                                        timestamp: serverTimestamp()
+                                    });
+                                } catch (e) {
+                                    console.error("Database Registration Failed:", e);
+                                    // We continue even if DB fails so user gets their prize
+                                }
+
+                                // 2. Attempt Email (Optional - using Brevo Free API)
+                                try {
+                                    await fetch('https://api.brevo.com/v3/smtp/email', {
+                                        method: 'POST',
+                                        headers: {
+                                            'accept': 'application/json',
+                                            'content-type': 'application/json',
+                                            'api-key': BREVO_API_KEY
+                                        },
+                                        body: JSON.stringify({
+                                            sender: { name: SENDER_NAME, email: SENDER_EMAIL },
+                                            to: [{ email: email, name: name }],
+                                            subject: "Welcome to the Real Estate Masterclass",
+                                            htmlContent: `
+                                                <div style="background-color: #000000; color: #ffffff; font-family: 'Helvetica Neue', Arial, sans-serif; padding: 40px 20px; text-align: center;">
+                                                    <div style="max-width: 600px; margin: 0 auto; background-color: #000000; border: 1px solid #1a1a1a; border-radius: 20px; padding: 40px; text-align: left;">
+                                                        <h1 style="color: #BF953F; text-transform: uppercase; font-size: 28px; letter-spacing: -1px; margin-bottom: 30px; border-bottom: 1px solid #1a1a1a; padding-bottom: 20px; text-align: center;">Welcome <span style="color: #ffffff;">to the Real Estate Masterclass</span></h1>
+                                                        <p style="color: #a0a0a0; font-size: 16px; line-height: 1.8;">Congratulations <strong>${name}</strong>,</p>
+                                                        <p style="color: #a0a0a0; font-size: 16px; line-height: 1.8;">Your strategic investment in the <strong>African Real Estate Wealth Masterclass</strong> has been confirmed.</p>
+                                                        
+                                                        <div style="background-color: #111111; border-left: 4px solid #BF953F; padding: 20px; margin: 30px 0; border-radius: 4px;">
+                                                            <p style="color: #ffffff; font-weight: bold; margin: 0 0 10px 0; font-size: 12px; text-transform: uppercase; letter-spacing: 2px;">Your Private Entrance:</p>
+                                                            <p style="color: #a0a0a0; margin: 0; font-size: 15px;">Join our elite Masterclass Inner Circle on Telegram using the link below:</p>
+                                                        </div>
+
+                                                        <div style="text-align: center; margin: 40px 0;">
+                                                            <a href="https://t.me/+UpN5HS4qHe41ZTFk" style="background: linear-gradient(135deg, #BF953F, #FCF6BA, #AA771C); color: #000000; padding: 20px 40px; text-decoration: none; border-radius: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; display: inline-block;">Access Telegram Group</a>
+                                                        </div>
+
+                                                        <p style="color: #777; font-size: 14px; margin-top: 50px; text-align: center; font-style: italic;">"Own the land, control the market, secure the future."</p>
+                                                        <p style="color: #BF953F; font-size: 16px; font-weight: 800; text-align: center; margin-top: 10px;">Prophet Prakash Pyne</p>
+                                                    </div>
+                                                </div>
+                                            `
+                                        })
+                                    });
+                                } catch (e) {
+                                    console.warn("Brevo Email Automation skipped/failed:", e.message);
+                                }
+
+                                // 3. Show Success Modal
+                                const modal = document.getElementById('success-modal');
+                                const modalContent = modal.querySelector('.success-modal');
+                                modal.style.display = 'flex';
+                                setTimeout(() => {
+                                    modal.style.opacity = '1';
+                                    modalContent.classList.add('active');
+                                }, 10);
+                            };
+                            
+                            handlePostPayment();
+                        },
+                        onClose: function() {
+                            btn.disabled = false;
+                            btn.innerHTML = originalBtnText;
+                            alert('Transaction was not completed.');
+                        }
+                    });
+                    
+                    if (handler) {
+                        handler.openIframe();
+                    } else {
+                        throw new Error("Could not initialize Paystack handler.");
+                    }
+                } catch (err) {
+                    console.error("Paystack Setup Error:", err);
+                    alert("Credit Card checkout initialization failed: " + err.message);
+                    btn.disabled = false;
+                    btn.innerHTML = originalBtnText;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
