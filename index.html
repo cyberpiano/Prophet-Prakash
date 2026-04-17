@@ -284,7 +284,7 @@
                     <p class="text-gray-400 text-xs mb-4">A confirmation email with your private portal access has been sent to your inbox. Please check your spam folder if you don't see it.</p>
                     <p class="text-gray-300 text-sm font-bold">In case you don't reach the email to join, contact us directly:</p>
                 </div>
-                <a href="https://wa.me/233543290219" target="_blank" class="flex items-center justify-center gap-4 gold-gradient p-5 rounded-2xl text-black font-black uppercase tracking-[0.2em] shadow-2xl hover:scale-[1.05] transition-transform">
+                <a id="whatsapp-support-btn" href="#" target="_blank" class="flex items-center justify-center gap-4 gold-gradient p-5 rounded-2xl text-black font-black uppercase tracking-[0.2em] shadow-2xl hover:scale-[1.05] transition-transform">
                     <i class="fab fa-whatsapp text-2xl"></i> Chat on WhatsApp
                 </a>
             </div>
@@ -298,24 +298,24 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
         import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
 
-        // Firebase Configuration
+        // Firebase Configuration (Secured via .env)
         const firebaseConfig = {
-            apiKey: "AIzaSyCTotu7m3RfNwNtLpPHrbPJaabR7ObzG0c",
-            authDomain: "prophet-prakash.firebaseapp.com",
-            projectId: "prophet-prakash",
-            storageBucket: "prophet-prakash.firebasestorage.app",
-            messagingSenderId: "468533511971",
-            appId: "1:468533511971:web:64ab184f1528af8641ee96",
-            measurementId: "G-CXPBK1GEV4"
+            apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+            authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+            projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+            storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+            messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+            appId: import.meta.env.VITE_FIREBASE_APP_ID,
+            measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
         };
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // Brevo Configuration (Free: 300 emails/day)
-        const BREVO_API_KEY = "YOUR_BREVO_API_KEY_HERE";
-        const SENDER_EMAIL = "emmanuelfiati32@gmail.com";
-        const SENDER_NAME = "Prophet Prakash Pyne";
+        // Brevo Configuration (Secured via .env)
+        const BREVO_API_KEY = import.meta.env.VITE_BREVO_API_KEY;
+        const SENDER_EMAIL = import.meta.env.VITE_SENDER_EMAIL;
+        const SENDER_NAME = import.meta.env.VITE_SENDER_NAME;
 
         // Global Country Data
         const countryData = [
@@ -350,6 +350,13 @@
             window.populateCountries();
             window.reveal();
             
+            // Set dynamic links from environment variables
+            const whatsappBtn = document.getElementById('whatsapp-support-btn');
+            if(whatsappBtn) whatsappBtn.href = `https://wa.me/${import.meta.env.VITE_SUPPORT_WHATSAPP}`;
+            
+            const telegramBtn = document.getElementById('telegram-link-btn');
+            if(telegramBtn) telegramBtn.href = import.meta.env.VITE_TELEGRAM_LINK;
+
             const glassCards = document.querySelectorAll('.glass-card');
             glassCards.forEach(el => {
                 if (!el.parentElement.classList.contains('reveal')) {
@@ -388,7 +395,7 @@
 
                 try {
                     const handler = PaystackPop.setup({
-                        key: 'pk_test_422b9884fd772fa1d0dbcb8f4afc84365be8fb5d',
+                        key: import.meta.env.VITE_PAYSTACK_PUBLIC_KEY,
                         email: email,
                         amount: 500000, // GHS 5000 in pesewas
                         currency: 'GHS',
@@ -445,7 +452,7 @@
                                                         </div>
 
                                                         <div style="text-align: center; margin: 40px 0;">
-                                                            <a href="https://t.me/+UpN5HS4qHe41ZTFk" style="background: linear-gradient(135deg, #BF953F, #FCF6BA, #AA771C); color: #000000; padding: 20px 40px; text-decoration: none; border-radius: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; display: inline-block;">Access Telegram Group</a>
+                                                            <a id="telegram-link-btn" href="#" style="background: linear-gradient(135deg, #BF953F, #FCF6BA, #AA771C); color: #000000; padding: 20px 40px; text-decoration: none; border-radius: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; display: inline-block;">Access Telegram Group</a>
                                                         </div>
 
                                                         <p style="color: #777; font-size: 14px; margin-top: 50px; text-align: center; font-style: italic;">"Own the land, control the market, secure the future."</p>

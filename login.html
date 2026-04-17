@@ -49,14 +49,15 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
 
+        // Firebase Configuration (Secured via .env)
         const firebaseConfig = {
-            apiKey: "AIzaSyCTotu7m3RfNwNtLpPHrbPJaabR7ObzG0c",
-            authDomain: "prophet-prakash.firebaseapp.com",
-            projectId: "prophet-prakash",
-            storageBucket: "prophet-prakash.firebasestorage.app",
-            messagingSenderId: "468533511971",
-            appId: "1:468533511971:web:64ab184f1528af8641ee96",
-            measurementId: "G-CXPBK1GEV4"
+            apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+            authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+            projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+            storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+            messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+            appId: import.meta.env.VITE_FIREBASE_APP_ID,
+            measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
         };
 
         const app = initializeApp(firebaseConfig);

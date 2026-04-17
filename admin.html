@@ -107,15 +107,15 @@
         import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
 
-        // Firebase Configuration
+        // Firebase Configuration (Secured via .env)
         const firebaseConfig = {
-            apiKey: "AIzaSyCTotu7m3RfNwNtLpPHrbPJaabR7ObzG0c",
-            authDomain: "prophet-prakash.firebaseapp.com",
-            projectId: "prophet-prakash",
-            storageBucket: "prophet-prakash.firebasestorage.app",
-            messagingSenderId: "468533511971",
-            appId: "1:468533511971:web:64ab184f1528af8641ee96",
-            measurementId: "G-CXPBK1GEV4"
+            apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+            authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+            projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+            storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+            messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+            appId: import.meta.env.VITE_FIREBASE_APP_ID,
+            measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
         };
 
         const app = initializeApp(firebaseConfig);
@@ -187,10 +187,10 @@
             document.getElementById('total-revenue').textContent = revenue.toLocaleString();
         }
 
-        // Brevo Configuration (Free: 300 emails/day)
-        const BREVO_API_KEY = "YOUR_BREVO_API_KEY_HERE";
-        const SENDER_EMAIL = "emmanuelfiati32@gmail.com";
-        const SENDER_NAME = "Prophet Prakash Pyne";
+        // Brevo Configuration (Secured via .env)
+        const BREVO_API_KEY = import.meta.env.VITE_BREVO_API_KEY;
+        const SENDER_EMAIL = import.meta.env.VITE_SENDER_EMAIL;
+        const SENDER_NAME = import.meta.env.VITE_SENDER_NAME;
 
         window.openBulkModal = () => {
             const modal = document.getElementById('bulkModal');
