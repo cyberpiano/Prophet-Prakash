@@ -1,10 +1,6 @@
 # ============================================================
 # SECRET FILES - NEVER COMMIT THESE
 # ============================================================
-# config.js contains ALL API keys (Brevo, Firebase, Paystack).
-# It MUST remain local only. Use config.example.js as the template.
-config.js
-
 # Environment variable files
 .env
 .env.*
